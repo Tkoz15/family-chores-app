@@ -1,0 +1,29 @@
+# Dependabot: weekly dependency updates (Monday) plus immediate security updates.
+# Minor and patch updates are grouped into one PR per ecosystem; majors get their own PRs.
+# Gradle: the root build.gradle.kts (plugin versions) and app/build.gradle.kts (libraries),
+# both reached from settings.gradle.kts at /.
+# Note: there is no CI yet (main does not build), so these PRs will not merge themselves.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Chicago
+    open-pull-requests-limit: 10
+    groups:
+      gradle-minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      time: "06:00"
+      timezone: America/Chicago
+    groups:
+      actions-minor-and-patch:
+        update-types: [minor, patch]
