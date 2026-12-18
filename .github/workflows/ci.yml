@@ -1,0 +1,30 @@
+# CI: build the app and run the unit tests on every PR and on pushes to main.
+# Its passing is what .github/workflows/automerge.yml waits for before merging, and
+# branch protection on main requires the "build-and-test" check.
+#
+# The repo has no Gradle wrapper, so Gradle is installed by setup-gradle at the version below.
+# The Android SDK comes preinstalled on GitHub's ubuntu-latest runners (ANDROID_HOME).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.14.3"
+      - name: Build (debug) and run unit tests
+        run: gradle --no-daemon assembleDebug testDebugUnitTest
